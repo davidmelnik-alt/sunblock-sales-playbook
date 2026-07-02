@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunblock Studio — The Sales Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,400&family=Space+Grotesk:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FDF7EC; --ink:#33261A; --ink-dim:rgba(51,38,26,.66); --ink-faint:rgba(51,38,26,.42);
+  --solar:#F59E1D; --solar-hot:#E86A24; --solar-deep:#B45309; --sky:#2E86AB; --good:#3F8F4F;
+  --card:#FFFDF7; --line:rgba(232,106,36,.20); --line-soft:rgba(51,38,26,.10);
+  --serif:"Fraunces",Georgia,serif; --sans:"Space Grotesk","Helvetica Neue",sans-serif; --mono:"IBM Plex Mono",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.15;letter-spacing:-.01em}
+em{font-style:italic;color:var(--solar-hot)}
+a{color:var(--solar-deep)}
+
+/* layout */
+.shell{display:grid;grid-template-columns:288px 1fr;max-width:1320px;margin:0 auto;gap:0}
+.side{
+  position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;
+  padding:34px 26px;border-right:1px solid var(--line-soft);
+  background:linear-gradient(180deg,#FFFBF1,#FDF7EC);
+}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12.5px;letter-spacing:.22em;font-weight:500;margin-bottom:6px}
+.brand .sun{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff0cd,var(--solar) 55%,var(--solar-hot));box-shadow:0 0 12px rgba(245,158,29,.8)}
+.brand em{color:var(--solar-hot);font-style:normal}
+.side-title{font-family:var(--serif);font-size:21px;margin:14px 0 22px;line-height:1.2}
+.side-title em{color:var(--solar-hot)}
+.toc{list-style:none;display:flex;flex-direction:column;gap:2px}
+.toc a{
+  display:flex;gap:10px;text-decoration:none;color:var(--ink-dim);
+  font-size:13.5px;padding:8px 12px;border-radius:8px;transition:background .2s,color .2s;
+}
+.toc a .n{font-family:var(--mono);font-size:11px;color:var(--ink-faint);min-width:20px}
+.toc a:hover{background:rgba(245,158,29,.08);color:var(--ink)}
+.toc a.active{background:linear-gradient(90deg,rgba(245,158,29,.16),transparent);color:var(--solar-deep);font-weight:500}
+.toc a.active .n{color:var(--solar-hot)}
+.print-btn{
+  margin-top:24px;width:100%;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  padding:11px;border:1px solid var(--line);background:rgba(255,253,247,.6);color:var(--solar-deep);
+  border-radius:8px;cursor:pointer;transition:background .2s;
+}
+.print-btn:hover{background:var(--solar);color:#2b1602;border-color:var(--solar)}
+
+.main{padding:64px clamp(24px,5vw,80px) 120px;max-width:900px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--solar-deep);margin-bottom:16px}
+.hero-h{font-size:clamp(38px,6vw,64px);font-weight:300;letter-spacing:-.02em;margin-bottom:20px}
+.hero-h em{font-style:italic}
+.lede{font-size:clamp(17px,2vw,21px);color:var(--ink-dim);max-width:60ch;line-height:1.7}
+
+section{padding-top:64px;scroll-margin-top:24px}
+section > h2{font-size:clamp(27px,3.4vw,40px);font-weight:300;letter-spacing:-.015em;margin-bottom:8px}
+.sec-num{font-family:var(--mono);font-size:12px;letter-spacing:.3em;color:var(--solar-hot);display:block;margin-bottom:10px}
+section h3{font-size:22px;margin:34px 0 12px;color:var(--ink)}
+section h4{font-size:17px;margin:22px 0 8px;font-family:var(--sans);font-weight:600}
+section p{margin-bottom:14px;color:var(--ink-dim)}
+section p strong,li strong{color:var(--ink);font-weight:500}
+section ul,section ol{margin:0 0 16px 22px;color:var(--ink-dim)}
+section li{margin-bottom:9px}
+hr{border:none;border-top:1px solid var(--line-soft);margin:40px 0}
+
+/* callouts */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 28px;margin:20px 0;box-shadow:0 12px 40px rgba(51,38,26,.05)}
+.rule{border-left:3px solid var(--solar-hot);background:linear-gradient(90deg,rgba(245,158,29,.09),transparent 80%);padding:16px 22px;border-radius:0 12px 12px 0;margin:20px 0}
+.rule .rl{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--solar-deep);display:block;margin-bottom:6px}
+.warn{border-left:3px solid #C2410C;background:rgba(194,65,12,.06)}
+.warn .rl{color:#9A3412}
+.good-box{border-left:3px solid var(--good);background:rgba(63,143,79,.08)}
+.good-box .rl{color:var(--good)}
+
+/* script blocks */
+.say{
+  background:#191210;color:rgba(244,237,226,.92);border-radius:14px;padding:22px 24px;margin:16px 0;
+  font-family:var(--mono);font-size:14px;line-height:1.85;box-shadow:0 20px 50px rgba(51,38,26,.18);
+}
+.say .lbl{display:block;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--solar);margin-bottom:12px}
+.say .you{color:#fff}
+.say .note{display:block;margin-top:12px;color:rgba(244,237,226,.5);font-family:var(--sans);font-size:13px;line-height:1.6;font-weight:300}
+.say .em{color:var(--solar)}
+.say + .say{margin-top:10px}
+
+/* stat pills */
+.pills{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;flex:1;min-width:150px;text-align:center}
+.pill b{display:block;font-family:var(--serif);font-size:30px;font-weight:300;color:var(--solar-hot)}
+.pill span{font-size:12.5px;color:var(--ink-dim)}
+
+/* objections */
+.obj-search{
+  width:100%;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:#fff;
+  font-family:var(--sans);font-size:15px;color:var(--ink);margin:8px 0 22px;
+}
+.obj-search:focus{outline:none;border-color:var(--solar-hot);box-shadow:0 0 0 3px rgba(232,106,36,.12)}
+.obj{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden;background:var(--card)}
+.obj summary{
+  cursor:pointer;padding:18px 22px;font-family:var(--sans);font-weight:500;font-size:16px;color:var(--ink);
+  list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;
+}
+.obj summary::-webkit-details-marker{display:none}
+.obj summary .q{color:var(--solar-deep);font-family:var(--mono);font-size:11px;letter-spacing:.1em;flex-shrink:0}
+.obj summary::after{content:"+";color:var(--solar-hot);font-size:22px;font-weight:300;transition:transform .2s}
+.obj[open] summary::after{transform:rotate(45deg)}
+.obj .body{padding:0 22px 20px;color:var(--ink-dim)}
+.obj .body p{margin-bottom:10px}
+.obj .body .resp{color:var(--ink);border-left:2px solid var(--solar-hot);padding-left:14px;font-style:italic}
+
+/* process steps */
+.step{display:grid;grid-template-columns:auto 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line-soft)}
+.step .sn{font-family:var(--serif);font-style:italic;font-size:38px;color:var(--solar-hot);line-height:1}
+.step h4{margin:0 0 6px}
+
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line-soft)}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--solar-deep)}
+td{color:var(--ink-dim)}
+td strong{color:var(--ink)}
+
+.glossary dt{font-family:var(--mono);font-size:13px;color:var(--solar-deep);letter-spacing:.04em;margin-top:16px;font-weight:500}
+.glossary dd{margin:4px 0 0;color:var(--ink-dim);font-size:14.5px}
+
+.fill{background:rgba(46,134,171,.09);border:1px dashed rgba(46,134,171,.4);border-radius:10px;padding:3px 9px;font-family:var(--mono);font-size:13px;color:var(--sky)}
+
+@media(max-width:900px){
+  .shell{grid-template-columns:1fr}
+  .side{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line-soft)}
+  .toc{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+  .main{padding:40px 22px 80px}
+}
+@media print{
+  .side{display:none}.shell{grid-template-columns:1fr}.main{max-width:none;padding:0}
+  .obj{border:1px solid #ccc}.obj .body{display:block!important}.say{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<aside class="side">
+  <div class="brand"><span class="sun"></span>SUNBLOCK<em>STUDIO</em></div>
+  <div class="side-title">The Sales <em>Playbook</em></div>
+  <nav>
+    <ul class="toc" id="toc">
+      <li><a href="#start"><span class="n">00</span> Start here</a></li>
+      <li><a href="#why"><span class="n">01</span> Why we win</a></li>
+      <li><a href="#who"><span class="n">02</span> Who we call</a></li>
+      <li><a href="#product"><span class="n">03</span> What you sell</a></li>
+      <li><a href="#deliver"><span class="n">04</span> How it's delivered</a></li>
+      <li><a href="#money"><span class="n">05</span> The money model</a></li>
+      <li><a href="#guarantee"><span class="n">06</span> The guarantee</a></li>
+      <li><a href="#day"><span class="n">07</span> Your day</a></li>
+      <li><a href="#scripts"><span class="n">08</span> The scripts</a></li>
+      <li><a href="#followup"><span class="n">09</span> Follow-up</a></li>
+      <li><a href="#walkthrough"><span class="n">10</span> The close call</a></li>
+      <li><a href="#objections"><span class="n">11</span> Objections</a></li>
+      <li><a href="#rules"><span class="n">12</span> The rules</a></li>
+      <li><a href="#cheat"><span class="n">13</span> Cheat sheet</a></li>
+      <li><a href="#glossary"><span class="n">14</span> Glossary</a></li>
+      <li><a href="#comp"><span class="n">15</span> Your pay</a></li>
+    </ul>
+  </nav>
+  <button class="print-btn" onclick="window.print()">⎙ Print / Save as PDF</button>
+</aside>
+
+<main class="main">
+
+<div class="kicker">Sales onboarding · read this first, then keep it open</div>
+<h1 class="hero-h">Everything you need to sell for <em>Sunblock Studio.</em></h1>
+<p class="lede">This is the whole job in one document. Read it top to bottom before your first call, then keep it open and jump back to any section mid-conversation. If a customer says something and you don't know the answer — it's in here, probably under Objections. You are not expected to memorize it. You're expected to know where to look.</p>
+
+<!-- 00 -->
+<section id="start">
+  <span class="sec-num">SECTION 00</span>
+  <h2>Start here</h2>
+  <p><strong>What Sunblock Studio does:</strong> we build websites for local service businesses — lawn care, landscaping, pressure washing, that kind of owner-run company — and we do one thing no one else does: <strong>we build the website before the owner pays anything.</strong> They get to see their finished site, live, before they decide. If they love it, it becomes theirs for a low monthly price.</p>
+  <p><strong>What your job is:</strong> call these business owners, show them the site we already built for them, and sign them up. You'll do three things all day — call new leads, follow up with people who've seen their preview, and close them on a quick walkthrough.</p>
+  <p><strong>Before your first call, do these four things:</strong></p>
+  <ol>
+    <li>Read this whole document once. It takes about 40 minutes. Worth it.</li>
+    <li>Open our own website (<a href="https://sunblockstudio.com">sunblockstudio.com</a>) and scroll it start to finish. That's the thing you're representing — know it.</li>
+    <li>Look at 2–3 real preview sites we've built for prospects so you know exactly what you're showing people.</li>
+    <li>Do two practice runs of the cold-call script out loud, with a real person or into a mirror. It should sound like you, not like reading.</li>
+  </ol>
+  <div class="rule"><span class="rl">The one thing to internalize</span>We are not asking people to buy a website. We already built it. We're asking them to <strong>look at it.</strong> That's a much easier "yes," and it's the entire reason this works. Everything in this playbook comes back to that.</div>
+</section>
+
+<!-- 01 -->
+<section id="why">
+  <span class="sec-num">SECTION 01</span>
+  <h2>Why we win (the idea behind everything)</h2>
+  <p>You need to understand <em>why</em> our approach works, because when you understand it, the scripts stop being lines you recite and start being obvious.</p>
+
+  <h3>The problem every one of these businesses has</h3>
+  <p>A lawn guy does great work. His customers love him. But when someone gets his name from a neighbor, the first thing they do is Google him — and there's nothing there, or there's a broken page from 2014. So they call the other guy who <em>does</em> have a website. The lawn guy never even knows he lost the job. <strong>He's losing work he already earned</strong>, silently, every week.</p>
+
+  <h3>Why normal website salespeople fail</h3>
+  <p>The normal pitch is: "Want to buy a website? It's $1,500, takes a few weeks, I'll need photos from you, we'll do some review rounds..." Think about what that asks of a busy owner: spend money, spend time, make decisions, gather materials, and <strong>trust a stranger</strong> — all for something he's survived without for years. So he says "let me think about it," and disappears. That's the ghosting.</p>
+
+  <h3>What we changed</h3>
+  <p>We build the site <em>first</em>, using their photos and reviews that are already public online. So when you call, you're not asking them to imagine anything or risk anything. It already exists. Here's the difference, in the terms that actually drive a buying decision:</p>
+  <table>
+    <tr><th>What makes people buy</th><th>Normal seller</th><th>Us</th></tr>
+    <tr><td><strong>How long till they get it</strong></td><td>Weeks of work</td><td>It exists <em>right now</em></td></tr>
+    <tr><td><strong>How much effort from them</strong></td><td>Photos, meetings, decisions</td><td>Almost none — we did it</td></tr>
+    <tr><td><strong>How sure they are it'll be good</strong></td><td>Hoping / imagining</td><td>Looking at it on their phone</td></tr>
+    <tr><td><strong>What they risk</strong></td><td>$1,500 on a stranger</td><td>$0 — first month's free</td></tr>
+  </table>
+  <div class="rule"><span class="rl">The one line that sells the whole thing</span>"I already built your website. It's live right now. Can I text you the link so you can see it on your phone?"</div>
+  <p>And one principle to tattoo on your brain, because it's the difference between an average caller and a great one:</p>
+  <div class="good-box rule"><span class="rl">The pain is the pitch</span>You don't sell a website. You describe their problem so accurately that they feel understood — <strong>"you're losing jobs to guys with worse work but better Google"</strong> — and then you hand them the fix. When someone feels understood, they buy. Get good at naming the pain.</div>
+</section>
+
+<!-- 02 -->
+<section id="who">
+  <span class="sec-num">SECTION 02</span>
+  <h2>Who we call (and who we don't)</h2>
+  <p>We do not call "anyone with a business." We picked a specific type of customer on purpose, because a focused pitch converts far better than a generic one. <strong>We call local home-service businesses</strong> — and we're starting with lawn care and landscaping.</p>
+  <p>Why these people specifically:</p>
+  <ul>
+    <li><strong>They feel the pain.</strong> Their customers Google them before calling. No website = lost jobs. They know it.</li>
+    <li><strong>They can pay.</strong> One lawn client is worth $150/month for years. One landscaping job is thousands. $149/mo is nothing to them.</li>
+    <li><strong>They're easy to find and reach.</strong> Google Maps is full of them, and they answer their own phones.</li>
+    <li><strong>Their work is visual.</strong> A before/after of a transformed yard sells itself on the site.</li>
+  </ul>
+  <p>The ideal target: a lawn/landscape/pressure-washing/pool company with <strong>good reviews but a bad website or no website at all.</strong> Good reviews mean they're a real, busy business — they just have a hole in their online presence. That hole is what we fill.</p>
+  <div class="warn rule"><span class="rl">Not our customer</span>Big franchises, companies with a slick modern site already, businesses that need an online store / shopping cart, or anyone outside home services for now. If someone asks for an online store: "That's a bigger custom build — not what our monthly plans cover, but I can flag it for the owner." Don't promise it.</div>
+</section>
+
+<!-- 03 -->
+<section id="product">
+  <span class="sec-num">SECTION 03</span>
+  <h2>What you're actually selling</h2>
+  <p>You're selling a <strong>website subscription</strong> — we build, host, and maintain their site, and they pay monthly. There are two plans plus a buy-it-outright option. Know these cold.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">The Local Site — <span style="color:var(--solar-hot)">$149/month</span></h3>
+    <p style="margin-bottom:6px"><strong>$0 down · first month free.</strong> This is what most people get, and what you lead with.</p>
+    <ul style="margin-bottom:0">
+      <li>5 custom pages — home, services, reviews, service area, contact</li>
+      <li>Built for phones first (where their customers actually are)</li>
+      <li>Professional writing included</li>
+      <li>Google Business Profile set up for them (huge — more on this in Section 04)</li>
+      <li>Hosting, security, daily backups — all handled</li>
+      <li>Up to 1 hour of edits a month so it never goes stale</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">The Growth Site — <span style="color:var(--solar-hot)">$249/month</span></h3>
+    <p style="margin-bottom:6px"><strong>$0 down · first month free.</strong> For a bigger or more ambitious business.</p>
+    <ul style="margin-bottom:0">
+      <li>Everything in Local, plus 8 pages</li>
+      <li>Online booking / scheduling built in</li>
+      <li>Advanced SEO to compete for search terms</li>
+      <li>Call &amp; lead tracking — they see exactly how much business the site brings</li>
+      <li>Monthly Google post + ranking report</li>
+      <li>3 hours of edits a month, priority support</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">The Buyout — <span style="color:var(--solar-hot)">$1,200 once + $79/mo</span></h3>
+    <p style="margin-bottom:0">For the rare person who says "I don't do subscriptions, I want to own it." You <strong>never lead with this.</strong> It's a backup so you don't lose that one type of buyer. It also quietly makes $149/mo look like the easy choice by comparison.</p>
+  </div>
+
+  <div class="rule"><span class="rl">The hierarchy — do not forget this</span>Push <strong>monthly</strong> (Local first). Offer <strong>Growth</strong> to bigger businesses. Only reach for the <strong>buyout</strong> when someone flatly refuses a subscription. Monthly is the goal because it's easy for them to say yes to and it builds the business month after month.</div>
+
+  <h3>The 6-month term</h3>
+  <p>Monthly plans have a <strong>6-month minimum, then cancel anytime.</strong> Say it plainly — it's not a trap, it's fair. It protects us (we do real work up front) and it reassures them (they're not locked in forever).</p>
+</section>
+
+<!-- 04 -->
+<section id="deliver">
+  <span class="sec-num">SECTION 04</span>
+  <h2>How everything is delivered (so you can answer any feature question)</h2>
+  <p>You don't build anything — the studio does. But customers will ask "how does that work?" and you need a confident, honest answer. Here's what each promised feature actually is, in plain English.</p>
+
+  <table>
+    <tr><th>Feature</th><th>What it really is (say this if asked)</th></tr>
+    <tr><td><strong>Google Business Profile setup</strong></td><td>"We claim and set up your free Google listing so you show up on Google Maps when someone searches 'lawn care near you.' It's honestly the biggest thing — it's what makes the phone ring."</td></tr>
+    <tr><td><strong>Hosting, security, backups</strong></td><td>"Your site lives on secure, professional hosting that backs itself up every day. If anything ever breaks, it's already covered. You never touch it."</td></tr>
+    <tr><td><strong>Monthly edits</strong></td><td>"Need your hours changed, a new photo, a new service added? Just text us. It's included every month."</td></tr>
+    <tr><td><strong>SEO / ranking report</strong> (Growth)</td><td>"We make sure Google understands your business — your town, your services, fast loading — and every month we send you a report showing where you rank for your search terms."</td></tr>
+    <tr><td><strong>Call &amp; lead tracking</strong> (Growth)</td><td>"We can put a tracking number on your site so every call and every form the website sends you gets logged. At the end of the month you see exactly how many customers the site brought you."</td></tr>
+    <tr><td><strong>Online booking</strong> (Growth)</td><td>"Customers can book or request an appointment right on the site — it goes straight to you."</td></tr>
+  </table>
+
+  <div class="rule warn"><span class="rl">Honesty rule — never break this</span>If you are ever unsure whether we can do something, do <strong>not</strong> promise it. Say: <em>"Great question — let me confirm exactly how we handle that and text you right back."</em> Then ask the owner. Promising something we can't deliver kills the whole business's reputation. When in doubt, small and honest beats big and wrong.</div>
+</section>
+
+<!-- 05 -->
+<section id="money">
+  <span class="sec-num">SECTION 05</span>
+  <h2>The money model &amp; how to talk about price</h2>
+  <p>Price scares new salespeople. It shouldn't scare you, because our price is designed to be easy. Here's how to think and talk about it.</p>
+  <h4>Say the price boldly. Never apologize for it.</h4>
+  <p>The moment you get quiet or hesitant about "$149 a month," the customer feels it and gets nervous too. Say it like it's the most normal thing in the world — because to them it is. They pay more than that for fuel, insurance, and their phone. Frame it in their language:</p>
+  <div class="say"><span class="lbl">Framing the price</span><span class="you">"It's a flat <span class="em">$149 a month</span> — I build it, host it, keep it running, and your first month's free. That's about what you spend on one tank of fuel for the truck."</span></div>
+  <h4>Anchor everything to one new customer.</h4>
+  <p>The single most powerful thing you can say about price:</p>
+  <div class="say"><span class="lbl">The value anchor — use it constantly</span><span class="you">"What's one new customer worth to you over a year?"</span><span class="note">Let them answer. It's always way more than $149. Then: "Right — so the very first customer this site brings in pays for the whole year. Everything after that is just yours."</span></div>
+  <h4>Why we push monthly (in case they ask, or you're curious)</h4>
+  <p>Monthly is a smaller, easier "yes" than a big upfront number, and it lets us keep improving their site over time instead of building it once and vanishing. It's better for them <em>and</em> it's how we build a real business instead of chasing a new sale every single day.</p>
+</section>
+
+<!-- 06 -->
+<section id="guarantee">
+  <span class="sec-num">SECTION 06</span>
+  <h2>The guarantee (your best weapon)</h2>
+  <p>The number one reason anyone hesitates is <strong>risk</strong> — "what if it's bad, what if I waste my money, what if this guy disappears." We erase that risk completely. Lead with the guarantee on every call; it's what turns a "maybe" into a "yes."</p>
+  <div class="good-box rule"><span class="rl">Say this, with total confidence</span>"Here's the deal — you don't pay anything to see it. It's already built. If you love it, we make it yours and <strong>your first month is free.</strong> If you don't, you've lost fifteen minutes and I'll delete it. And after launch, if it ever stops earning its keep, you just cancel. There's no way for you to lose here."</div>
+  <p>Why this works: it takes <em>all</em> the risk off the customer and puts it on us. That's exactly why they trust it. You can offer this boldly because it's true — we genuinely build first and genuinely make the first month free.</p>
+</section>
+
+<!-- 07 -->
+<section id="day">
+  <span class="sec-num">SECTION 07</span>
+  <h2>Your day &amp; the numbers</h2>
+  <p>This job is a rhythm, not a scramble. Here's what a good day looks like and the numbers that lead to success. <strong>The activity comes first; the money follows the activity.</strong> Some days feel like nothing lands. Keep dialing — the math works over the week, not the hour.</p>
+  <div class="pills">
+    <div class="pill"><b>20</b><span>dials per day, minimum</span></div>
+    <div class="pill"><b>5 min</b><span>to text the preview after a yes</span></div>
+    <div class="pill"><b>Every</b><span>preview gets followed up</span></div>
+  </div>
+  <h4>The funnel (roughly what to expect)</h4>
+  <p>Out of 20 dials a day: ~7 owners actually talk to you, ~2 agree to look at their preview, ~1 books a real walkthrough. Over a month that's around 20 walkthroughs, and a good closer signs a solid chunk of those — especially because they're looking at their own finished site. Don't be discouraged by the "no"s; they're built into the math.</p>
+  <div class="rule"><span class="rl">Speed to lead — the rule that separates winners</span>The instant someone says "sure, text me the link," <strong>send it within 5 minutes</strong>, while you're still fresh in their mind and the excitement is live. A preview sent an hour later is half as effective. Fast beats perfect.</div>
+  <h4>Log everything</h4>
+  <p>Every call goes in the pipeline tracker — name, business, phone, what happened, and the next action with a date. If it's not written down, it didn't happen and it will fall through the cracks. Update the "Stage" on every single lead as it moves.</p>
+</section>
+
+<!-- 08 -->
+<section id="scripts">
+  <span class="sec-num">SECTION 08</span>
+  <h2>The scripts</h2>
+  <p>These are starting points, not straitjackets. Say them in your own words once you know them. The <em>structure</em> matters more than the exact wording: be quick, name their pain, ask permission to text — don't try to sell on the first call.</p>
+
+  <h3>The cold call — owner answers</h3>
+  <div class="say"><span class="lbl">Opener → hook → the ask</span><span class="you">"Hey, is this [Name]? — [Name], I'm David with Sunblock Studio, I'll be quick 'cause I know you're probably on a job. We build websites just for lawn and landscape companies around here. I looked you up — you've got <span class="em">[47] five-star reviews and no real website</span>, which means you're losing jobs to guys with worse work but better Google. So here's the thing: <span class="em">I already built you one.</span> It's live right now. Can I text you the link so you can look at it on your phone tonight? Takes ten seconds and it costs you nothing."</span><span class="note">Then STOP talking and let them answer. You're not asking them to buy — just to look. That's the whole first call.</span></div>
+
+  <h3>The text — send within 5 minutes</h3>
+  <div class="say"><span class="lbl">SMS immediately after the call</span><span class="you">David from Sunblock — here's the site I built for [Business Name]: [link]. Open it on your phone. If you like it I'll walk you through it in 15 min and make it yours. If not, no worries — I'll take it down. ☀</span></div>
+
+  <h3>Voicemail — if no answer</h3>
+  <div class="say"><span class="lbl">Keep it short + curious</span><span class="you">"Hey [Name], David with Sunblock Studio — nothing to sell you, I actually already built a website for [Business Name] and wanted to send it over so you can see it. I'll shoot you a quick text with the link. Take a peek when you get a sec."</span><span class="note">Then text the preview. The voicemail's only job is to make the text make sense.</span></div>
+
+  <h3>Gatekeeper / someone else answers</h3>
+  <div class="say"><span class="lbl">If it's an employee or family member</span><span class="you">"Oh hey — is [owner] around? No worries if not. Could you let them know David from Sunblock called — I built a website for the business and just want to send it over for them to see. What's the best number to text it to?"</span></div>
+</section>
+
+<!-- 09 -->
+<section id="followup">
+  <span class="sec-num">SECTION 09</span>
+  <h2>Follow-up (where most of the money actually is)</h2>
+  <p>Most people won't buy on the first touch. They get busy, they forget, they mean to look and don't. <strong>The follow-up is not annoying — it's the job.</strong> A huge share of sales happen on the 3rd, 4th, or 5th contact. Here's the cadence after you've sent someone their preview.</p>
+
+  <div class="step"><div class="sn">1</div><div><h4>Day 0 — Preview sent</h4><p>The text from Section 08, within 5 minutes of the call.</p></div></div>
+  <div class="step"><div class="sn">2</div><div><h4>Day 1 — The check-in call</h4>
+    <div class="say" style="margin:8px 0 0"><span class="you">"Hey [Name], David again — did you get a chance to pull up the site I built for you? What'd you think when you saw it?"</span><span class="note">If they saw it and liked it → go straight into booking the 15-min walkthrough. If they haven't looked → "No stress — do me a favor, open it right now while we're talking, takes ten seconds." Get them looking on the phone with you.</span></div>
+  </div></div>
+  <div class="step"><div class="sn">3</div><div><h4>Day 3 — The nudge text</h4>
+    <div class="say" style="margin:8px 0 0"><span class="you">Hey [Name] — still happy to walk you through your site whenever's good. Only thing: I build 5 of these a month and this month's filling up. Want to grab 15 min this week? ☀</span></div>
+  </div></div>
+  <div class="step"><div class="sn">4</div><div><h4>Day 5 — The value call</h4>
+    <div class="say" style="margin:8px 0 0"><span class="you">"[Name], David with Sunblock. Quick one — I don't want to bug you, so I'll be straight: that site's ready to go live and start bringing you calls. Is this something you want to move on, or is the timing just not right? Totally fine either way — just don't want to keep chasing if it's a no."</span><span class="note">This honest, low-pressure "is it a yes or a no?" close often gets a yes. People respect the directness.</span></div>
+  </div></div>
+  <div class="step"><div class="sn">5</div><div><h4>Day 7 — The close-the-loop text</h4>
+    <div class="say" style="margin:8px 0 0"><span class="you">Hey [Name] — going to take your preview down at the end of the week to free up the slot. If you want it, just say the word and it's yours (first month's free). If not, no hard feelings at all. ☀</span><span class="note">This is real, not fake urgency — we genuinely recycle unclaimed previews. Never invent scarcity that isn't true.</span></div>
+  </div></div>
+  <div class="rule"><span class="rl">If it's a "not now"</span>Don't burn it. Mark it "Nurture" in the tracker with a date to call back in 4–6 weeks. Seasons change, competitors get websites, and "not now" often becomes "yes" later. A polite caller they remember beats a pushy one they blocked.</div>
+</section>
+
+<!-- 10 -->
+<section id="walkthrough">
+  <span class="sec-num">SECTION 10</span>
+  <h2>The walkthrough — where the sale happens</h2>
+  <p>Once they agree to 15 minutes (on the phone with the site open, or a screen-share, or in person), this is the flow. Don't rush it. Let them react to their own site — that reaction is doing your selling for you.</p>
+
+  <div class="step"><div class="sn">1</div><div><h4>Recap their pain (30 sec)</h4><p>"So you told me most of your work comes from word of mouth, but you've never really had anything online for people to find. That's exactly what I built this to fix."</p></div></div>
+  <div class="step"><div class="sn">2</div><div><h4>Let them see it (2 min)</h4><p>"Pull it up on your phone. That's your business. Scroll down — that's your reviews, that's your work, and see that button? Every one of those says 'get a free quote' and sends the lead straight to your phone." Let them explore. Stay quiet.</p></div></div>
+  <div class="step"><div class="sn">3</div><div><h4>Tie every feature to "the phone rings" (3 min)</h4><p>Don't list features — connect each to <em>more calls</em>. "This loads in a second on a phone, so people don't bounce. Your town's right in the headline, so Google knows where you work. Your reviews are up top, so people trust you before they even call."</p></div></div>
+  <div class="step"><div class="sn">4</div><div><h4>State the offer + guarantee boldly (1 min)</h4><p>"It's $149 a month, nothing down, and your first month is free. If you ever feel like it's not earning its keep, you cancel — six-month minimum, then you're free. There's genuinely no way for you to lose here."</p></div></div>
+  <div class="step"><div class="sn">5</div><div><h4>Ask for the sale — then be quiet (as long as it takes)</h4>
+    <div class="say" style="margin:8px 0 0"><span class="lbl">The best case / worst case close</span><span class="you">"Best case, your phone starts ringing with quote requests and you never worry about being found again — for less than a tank of fuel. Worst case, it's not for you, you cancel, and you're out nothing because the first month's free. The only option with no upside is staying invisible. Want me to get you set up?"</span><span class="note">Then SILENCE. Whoever talks first loses. Let them answer.</span></div>
+  </div></div>
+  <div class="step"><div class="sn">6</div><div><h4>Take payment on the spot</h4><p>When they say yes: "Perfect — I'll text you a secure link right now to set it up, takes one minute, and since the first month's free you won't be charged today." Send the Stripe link while you're still on the phone. Getting it done <em>now</em> is everything — "I'll do it later" often becomes "never."</p></div></div>
+  <div class="rule warn"><span class="rl">You never handle their card or passwords</span>You send them the secure payment link and <strong>they</strong> enter their own details on it. Never type in a customer's card number, bank info, or passwords yourself, even if they offer. Always let them do it through the link.</div>
+</section>
+
+<!-- 11 -->
+<section id="objections">
+  <span class="sec-num">SECTION 11</span>
+  <h2>Objections — every one, with the answer</h2>
+  <p>An objection is not a "no." It's a question, or a fear, or a habit. Stay calm, agree first ("totally fair"), then answer. Type a keyword below to jump to the one you're hearing.</p>
+  <input class="obj-search" id="objSearch" placeholder="🔍  Type a word — 'expensive', 'contract', 'think', 'website'..." aria-label="Search objections">
+  <div id="objList">
+
+    <details class="obj"><summary><span>"How much is it?" <span style="font-weight:300;color:var(--ink-dim)">(early, before they've seen it)</span></span><span class="q">PRICE</span></summary>
+      <div class="body"><p class="resp">"It's a flat $149 a month, first month free — but honestly, don't even think about price yet. Look at the site first. If you don't love it, the price doesn't matter. If you do, you'll see it's a no-brainer."</p><p>Deflect price until they've seen value. The site sells the price.</p></div></details>
+
+    <details class="obj"><summary><span>"That's more/still money every month."</span><span class="q">PRICE</span></summary>
+      <div class="body"><p class="resp">"It is — about a tank of fuel. And what's one new customer worth to you over a year? [Let them answer.] Right — so the first customer this brings in covers the whole year. After that it just pays for itself over and over."</p></div></details>
+
+    <details class="obj"><summary><span>"Can you do it cheaper?"</span><span class="q">PRICE</span></summary>
+      <div class="body"><p class="resp">"$149's the number — that's what keeps it hosted, maintained, and actually working instead of a cheap site that rots in a year. If cash flow's the worry, remember there's nothing down and the first month's free, so you're not out anything to start."</p><p>Don't discount. Discounting signals the price was fake. Hold it, kindly.</p></div></details>
+
+    <details class="obj"><summary><span>"Is there a contract? / Am I locked in?"</span><span class="q">TERMS</span></summary>
+      <div class="body"><p class="resp">"Six months, then it's month-to-month — cancel anytime after that. That's it. If it ever stops working for you, you're not trapped. And the first month's free, so you're really deciding after you've already seen it live."</p></div></details>
+
+    <details class="obj"><summary><span>"I'd rather just pay once and own it."</span><span class="q">TERMS</span></summary>
+      <div class="body"><p class="resp">"You can — $1,200 once and it's yours, plus $79 a month to keep it hosted and safe. Most guys go monthly because there's nothing down and I keep improving it for them, but it's totally your call."</p><p>This is the one time you offer the buyout. Offer it, don't push it.</p></div></details>
+
+    <details class="obj"><summary><span>"I need to think about it."</span><span class="q">STALL</span></summary>
+      <div class="body"><p class="resp">"Totally fair. Real quick though — what specifically do you want to think over? Is it the price, or whether the site's right, or something else?"</p><p>"Think about it" usually hides a real objection. Find it and answer it. If it's genuine: "No problem — I build 5 a month and this month's filling up, so I'll check back Thursday. That work?" Book the next touch before you hang up.</p></div></details>
+
+    <details class="obj"><summary><span>"I already have a website."</span><span class="q">HAVE ONE</span></summary>
+      <div class="body"><p class="resp">"Nice — can I take a quick look? A lot of the sites I rebuild were technically 'there' but weren't bringing in any business. If yours is doing its job, I'll tell you straight. If it's not, I'll show you exactly what I'd change — and I already built a version, so you can just compare them side by side."</p></div></details>
+
+    <details class="obj"><summary><span>"I get all my work from word of mouth / referrals."</span><span class="q">DON'T NEED</span></summary>
+      <div class="body"><p class="resp">"That's exactly why this works. When your customer tells their neighbor about you, the first thing that neighbor does is Google you — before they call. Right now that search is where your referrals quietly die. The site's whole job is to catch the referrals you're already earning."</p></div></details>
+
+    <details class="obj"><summary><span>"My customers aren't really online / I don't use the internet much."</span><span class="q">DON'T NEED</span></summary>
+      <div class="body"><p class="resp">"Totally get it — and you don't have to touch it, that's my job. But even folks who don't 'use the internet' pull out their phone and Google a company before they let them on their property. That's the moment this wins you the job."</p></div></details>
+
+    <details class="obj"><summary><span>"I'm too busy right now."</span><span class="q">STALL</span></summary>
+      <div class="body"><p class="resp">"That's the best part — I need almost nothing from you. It's already built. Fifteen minutes to look it over and you're done; I handle everything else. When are you off a job for a few minutes — tonight or tomorrow?"</p></div></details>
+
+    <details class="obj"><summary><span>"I need to talk to my wife / partner / business partner."</span><span class="q">STALL</span></summary>
+      <div class="body"><p class="resp">"Makes total sense. Do this — send them the link right now so they can see it too, and let's grab 15 minutes with both of you. When are you two usually together in the evening?"</p><p>Get the decision-maker on the next call. Don't let it drift into a black hole.</p></div></details>
+
+    <details class="obj"><summary><span>"Just email me some info."</span><span class="q">BRUSH-OFF</span></summary>
+      <div class="body"><p class="resp">"I'll do you one better than info — I'll text you the actual website I built for you, live, right now. That'll tell you more than any brochure. What's the best number?"</p><p>"Send info" is usually a soft no. Convert it into the preview text — that's the real hook.</p></div></details>
+
+    <details class="obj"><summary><span>"What if I don't like it?"</span><span class="q">RISK</span></summary>
+      <div class="body"><p class="resp">"Then you don't pay a cent and I take it down — you've lost fifteen minutes. And even after you're a customer, if there's something you don't like, you just tell me and I fix it. You genuinely can't lose here."</p></div></details>
+
+    <details class="obj"><summary><span>"How do I know you're legit? / You seem young."</span><span class="q">TRUST</span></summary>
+      <div class="body"><p class="resp">"Fair question. Simplest answer — I already did the work before asking you for anything. The site's real, it's live, you're looking at it. And you don't pay until you approve it. I earn your trust first, that's the whole model. Want me to send a couple other local sites we've done?"</p></div></details>
+
+    <details class="obj"><summary><span>"Can it do [specific thing — store, online payments, etc.]?"</span><span class="q">FEATURE</span></summary>
+      <div class="body"><p class="resp">If it's in the plan (Section 03/04): "Yep — that's included." If you're not sure: "Great question — let me confirm exactly how we handle that and text you right back in a few minutes."</p><p>Online stores/e-commerce are NOT in the monthly plans — "That's a bigger custom build, I'll flag it for the owner." Never promise what you can't confirm.</p></div></details>
+
+    <details class="obj"><summary><span>"What happens if I cancel? Who owns it?"</span><span class="q">TERMS</span></summary>
+      <div class="body"><p class="resp">"After the first six months you can cancel anytime. While you're a subscriber we host and maintain everything for you. If you ever want to own it outright instead, there's the one-time buyout option. Either way, no games."</p><p>If you're unsure of a specific policy detail, say you'll confirm — don't guess on ownership/cancellation specifics.</p></div></details>
+
+    <details class="obj"><summary><span>"Call me back later / next month."</span><span class="q">STALL</span></summary>
+      <div class="body"><p class="resp">"Happy to. So I actually follow up and don't just vanish — what's a good specific day? I'll put it in and reach out then. And I'll leave your preview up till then so you can peek whenever."</p><p>Pin a real date, log it as "Nurture," and actually call. Reliability wins these later.</p></div></details>
+
+  </div>
+  <p style="color:var(--ink-faint);font-size:14px" id="objEmpty" hidden>No match — try a shorter word, or scroll the full list above.</p>
+</section>
+
+<!-- 12 -->
+<section id="rules">
+  <span class="sec-num">SECTION 12</span>
+  <h2>The rules of the game</h2>
+  <p>These aren't suggestions. Breaking them hurts you and the whole business.</p>
+  <ul>
+    <li><strong>Be honest, always.</strong> Real numbers, real scarcity, real features. Never invent a fake deadline or promise something we can't do. Our entire edge is that we're trustworthy — protect it.</li>
+    <li><strong>Never promise what you can't confirm.</strong> "Let me check and text you right back" is a professional answer, not a weak one.</li>
+    <li><strong>Speed to lead.</strong> Text the preview within 5 minutes. Follow up on schedule. The fast, organized caller wins.</li>
+    <li><strong>Log every single call</strong> in the tracker with the next action and date. No exceptions.</li>
+    <li><strong>You don't touch their money.</strong> Send the secure payment link; they enter their own details.</li>
+    <li><strong>Ask permission, don't pitch.</strong> On the first call you're asking to send a link, not closing a deal.</li>
+    <li><strong>Take the "no" gracefully.</strong> A polite no today is a possible yes in two months. Never argue someone into resentment.</li>
+    <li><strong>Rejection is the job, not a failure.</strong> Most calls end in no. That's the math working, not you failing. Dial the next one.</li>
+  </ul>
+  <div class="rule"><span class="rl">The mindset that gets you paid</span>The people who win at this aren't the smoothest talkers — they're the ones who <strong>keep dialing after the no's, follow up when others quit, and stay organized.</strong> The work is simple. Doing it every day, especially on the slow days, is the whole game.</div>
+</section>
+
+<!-- 13 -->
+<section id="cheat">
+  <span class="sec-num">SECTION 13</span>
+  <h2>Cheat sheet (screenshot this)</h2>
+  <div class="card">
+    <h4 style="margin-top:0">The one-liner</h4>
+    <p style="margin-bottom:18px">"We build websites for local businesses — and we build yours <em>before</em> you pay a dime. See it first."</p>
+    <h4>The offer</h4>
+    <p style="margin-bottom:18px"><strong>Local $149/mo · Growth $249/mo · $0 down · first month free · 6-mo min then cancel anytime.</strong> Buyout $1,200 + $79/mo (backup only).</p>
+    <h4>The guarantee</h4>
+    <p style="margin-bottom:18px">"You don't pay to see it. Love it, first month's free. Don't, I delete it. Can't lose."</p>
+    <h4>The value anchor</h4>
+    <p style="margin-bottom:18px">"What's one new customer worth to you? → the first one pays for the whole year."</p>
+    <h4>The 3 rules</h4>
+    <p style="margin:0">1) Text the preview in 5 minutes. &nbsp; 2) Follow up on schedule. &nbsp; 3) Log every call.</p>
+  </div>
+  <div class="pills">
+    <div class="pill"><b>20/day</b><span>dials</span></div>
+    <div class="pill"><b>5 min</b><span>to send preview</span></div>
+    <div class="pill"><b>Local</b><span>lead with it</span></div>
+    <div class="pill"><b>Silence</b><span>after you ask for the sale</span></div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section id="glossary">
+  <span class="sec-num">SECTION 14</span>
+  <h2>Glossary (words you'll hear)</h2>
+  <dl class="glossary">
+    <dt>Lead</dt><dd>A business we might sell to. A "warm" lead has already seen their preview.</dd>
+    <dt>Preview</dt><dd>The finished website we built for a prospect before they've paid. Our secret weapon.</dd>
+    <dt>The Factory</dt><dd>Our system that assembles a prospect's draft site automatically from their public photos, reviews, and info.</dd>
+    <dt>Pipeline / tracker</dt><dd>The spreadsheet where every lead and its stage lives. Your daily home base.</dd>
+    <dt>Speed to lead</dt><dd>How fast you respond after interest. Faster = far higher close rate.</dd>
+    <dt>Close</dt><dd>Getting the yes and the payment set up. Also "closing rate" = % of walkthroughs that buy.</dd>
+    <dt>GBP (Google Business Profile)</dt><dd>A business's free Google Maps listing. Setting this up is one of our biggest value items.</dd>
+    <dt>SEO</dt><dd>Making a site show up in Google searches. For local, it mostly means good basics + the GBP + reviews.</dd>
+    <dt>Call tracking</dt><dd>A special phone number on the site that logs every call, so the owner sees how much business the site brings.</dd>
+    <dt>MRR</dt><dd>Monthly recurring revenue — the total we collect every month from all subscribers. What we're building.</dd>
+    <dt>Churn</dt><dd>When a customer cancels. Low churn = the business grows steadily.</dd>
+    <dt>Objection</dt><dd>A reason someone gives for not buying yet. Usually a question or fear, not a real no.</dd>
+    <dt>Nurture</dt><dd>A "not now" lead you'll politely follow up with later. Log it with a callback date.</dd>
+  </dl>
+</section>
+
+<!-- 15 -->
+<section id="comp">
+  <span class="sec-num">SECTION 15</span>
+  <h2>Your compensation</h2>
+  <p>This section is filled in by the owner — the exact structure depends on the arrangement you agreed to. Here's the framework so you know what to expect and what to ask about.</p>
+  <div class="card">
+    <p><strong>Base:</strong> <span class="fill">$[hourly or weekly base — owner to fill]</span></p>
+    <p><strong>Commission per signed subscriber:</strong> <span class="fill">$[amount, e.g. one month's fee — owner to fill]</span></p>
+    <p><strong>Recurring / bonus:</strong> <span class="fill">[e.g. a small % of what your clients keep paying while they stay — owner to fill]</span></p>
+    <p><strong>Targets:</strong> <span class="fill">[weekly dials, walkthroughs booked, sign-ups — owner to fill]</span></p>
+    <p style="margin-bottom:0"><strong>Payout schedule:</strong> <span class="fill">[when commissions are paid — owner to fill]</span></p>
+  </div>
+  <div class="rule"><span class="rl">Why recurring matters to you too</span>If any part of your pay is tied to customers <em>staying</em>, then your incentive lines up perfectly with the business: sell people a site they genuinely love and actually use, and you get paid month after month for a sale you made once. That's why doing this honestly pays better than pushing people into something they'll cancel.</div>
+</section>
+
+<hr>
+<p style="font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--ink-faint);text-align:center">SUNBLOCK STUDIO · BUILT TO BRING YOU BUSINESS · SALES PLAYBOOK v1</p>
+
+</main>
+</div>
+
+<script>
+// scrollspy
+const links=[...document.querySelectorAll('#toc a')];
+const map={}; links.forEach(a=>map[a.getAttribute('href').slice(1)]=a);
+const spy=new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ links.forEach(l=>l.classList.remove('active')); const a=map[e.target.id]; if(a)a.classList.add('active'); }});
+},{rootMargin:'-20% 0px -70% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>spy.observe(s));
+
+// objection search filter
+const search=document.getElementById('objSearch');
+const items=[...document.querySelectorAll('#objList .obj')];
+const empty=document.getElementById('objEmpty');
+search.addEventListener('input',()=>{
+  const q=search.value.trim().toLowerCase();
+  let shown=0;
+  items.forEach(it=>{
+    const hit=!q||it.textContent.toLowerCase().includes(q);
+    it.style.display=hit?'':'none';
+    if(hit)shown++;
+    it.open=!!q&&hit&&q.length>2;
+  });
+  empty.hidden=shown>0;
+});
+</script>
+</body>
+</html>
